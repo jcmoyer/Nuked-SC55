@@ -17,6 +17,7 @@
 
 #include "decoder2/dispatch.h"
 
+#include <cstdlib>
 #include <string>
 
 #include "decoder2/cache.h"

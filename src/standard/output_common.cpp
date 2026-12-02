@@ -16,6 +16,9 @@
  */
 
 #include "output_common.h"
+
+#include <cstdlib>
+
 #include "output_asio.h"
 #include "output_sdl.h"
 

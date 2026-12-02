@@ -18,6 +18,8 @@
  */
 #include "mcu.h"
 
+#include <cstdlib>
+
 #include "decoder2/dispatch.h"
 #include "diagnostics.h"
 #include "lcd.h"
