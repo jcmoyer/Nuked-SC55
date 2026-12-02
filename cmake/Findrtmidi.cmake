@@ -2,10 +2,19 @@
 find_package(rtmidi QUIET CONFIG)
 
 if(${rtmidi_FOUND})
-    # The rtmidi find_package config wants us to #include <rtmidi/RtMidi.h>
-    # which is different from how documentation and pkg-config does it.
+    # Prior to rtmidi 6.1.0, the find_package config sets include directories
+    # so that we must include <rtmidi/RtMidi.h>, but the documentation assumes
+    # include directories are set so that we have to include <RtMidi.h>
+    # instead. We prefer the latter style as does pkg-config.
+    #
+    # In 6.1.0, the cmake script was updated so that both forms are valid.
+    # However, we want to support building with earlier versions since some
+    # linux distributions may not be up to date.
     get_target_property(RTMIDI_INCLUDE_DIR RtMidi::rtmidi INTERFACE_INCLUDE_DIRECTORIES)
-    string(APPEND RTMIDI_INCLUDE_DIR "/rtmidi")
+    list(LENGTH RTMIDI_INCLUDE_DIR RTMIDI_INCLUDE_DIR_COUNT)
+    if(RTMIDI_INCLUDE_DIR_COUNT EQUAL 1 AND NOT RTMIDI_INCLUDE_DIR MATCHES "/rtmidi$")
+        string(APPEND RTMIDI_INCLUDE_DIR "/rtmidi")
+    endif()
 
     set_target_properties(RtMidi::rtmidi PROPERTIES
         INTERFACE_INCLUDE_DIRECTORIES "${RTMIDI_INCLUDE_DIR}"
